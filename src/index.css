@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Make the gradient fill the entire viewport and ensure root elements are full-height.
+	 This uses a fixed background gradient as a reliable fallback while Tailwind rebuilds. */
+html, body, #root {
+	height: 100%;
+}
+
+html {
+	/* Evita qualquer overflow horizontal causado por radiais fora da tela */
+	overflow-x: hidden;
+}
+
+body {
+	margin: 0;
+	/* Usamos um pseudo-elemento fixo para pintar o gradiente além da viewport,
+		 eliminando qualquer artefato nos cantos. */
+	background-color: #0a0b14;
+	position: relative;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: -20vmax; /* expande além da tela para evitar bordas visíveis */
+	background-image:
+		/* Radial superior-esquerda: centro fora da viewport e raio maior
+			 para suavizar completamente o canto superior esquerdo */
+		radial-gradient(100vmax 80vmax at -25% -20%, rgba(19,23,42,0.92) 0%, rgba(19,23,42,0.55) 38%, rgba(19,23,42,0.28) 55%, transparent 78%),
+		radial-gradient(70vmax 50vmax at 90% 90%, rgba(79,70,229,0.65) 0%, rgba(79,70,229,0.28) 35%, transparent 70%),
+		linear-gradient(135deg, #000000 0%, #0b1026 40%, #201842 70%, #4f46e5 100%);
+	background-repeat: no-repeat;
+	background-size: cover;
+	pointer-events: none;
+	z-index: -1; /* fica atrás de todo o conteúdo */
+}
+
+/* If Tailwind rebuilds and `main` sets its own gradient, this global background
+	 will still fill any area outside the component (prevents white edges). */

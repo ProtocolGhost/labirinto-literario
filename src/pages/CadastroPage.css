@@ -1,0 +1,38 @@
+.cadastro-container {
+  max-width: 520px;
+  margin: 28px auto;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.cadastro-form {
+  display: grid;
+  gap: 12px;
+}
+
+.cadastro-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.cadastro-form input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 6px;
+}
+
+.btn-submit {
+  padding: 10px 14px;
+  background: #1e3a8a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.msg { margin-top: 12px; padding: 10px; border-radius: 6px; }
+.msg.success { background: #d1fae5; color: #065f46; }
+.msg.error { background: #fee2e2; color: #9b1c1c; }
+.msg.info { background: #eef2ff; color: #1e3a8a; }

@@ -1,0 +1,27 @@
+.login-container {
+  max-width: 420px;
+  margin: 28px auto;
+  padding: 20px;
+}
+
+.login-form {
+  display: grid;
+  gap: 12px;
+}
+
+.login-form input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.btn-login {
+  padding: 10px 14px;
+  background: #059669;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-footer { margin-top: 10px; font-size: 14px; }
